@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yashica | Portfolio Resume</title>
+  <meta name="description" content="Portfolio resume of Yashica, first year CSE-AI student at IGDTUW." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --text-3xl: clamp(2.5rem, 1rem + 4vw, 5rem);
+      --text-hero: clamp(3rem, 0.5rem + 7vw, 7rem);
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.25rem;
+      --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem; --space-16: 4rem; --space-20: 5rem;
+      --color-bg: #f7f6f2;
+      --color-surface: rgba(255,255,255,0.72);
+      --color-surface-2: #fbfbf9;
+      --color-surface-offset: #efece6;
+      --color-border: rgba(40,37,29,0.12);
+      --color-text: #28251d;
+      --color-text-muted: #6d6a63;
+      --color-text-faint: #a9a59d;
+      --color-primary: #01696f;
+      --color-primary-hover: #0c4e54;
+      --color-blue: #006494;
+      --color-gold: #d19900;
+      --shadow-sm: 0 8px 20px rgba(44, 40, 30, 0.08);
+      --shadow-md: 0 18px 40px rgba(44, 40, 30, 0.12);
+      --shadow-lg: 0 28px 70px rgba(44, 40, 30, 0.16);
+      --radius-sm: 0.5rem; --radius-md: 0.85rem; --radius-lg: 1.25rem; --radius-xl: 1.75rem; --radius-full: 9999px;
+      --font-display: 'Outfit', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+    [data-theme="dark"] {
+      --color-bg: #171614;
+      --color-surface: rgba(28,27,25,0.8);
+      --color-surface-2: #201f1d;
+      --color-surface-offset: #24221f;
+      --color-border: rgba(255,255,255,0.10);
+      --color-text: #ece8df;
+      --color-text-muted: #b3aea3;
+      --color-text-faint: #7c776f;
+      --color-primary: #52a3a8;
+      --color-primary-hover: #76bbc0;
+      --color-blue: #6aaed6;
+      --color-gold: #f1c251;
+      --shadow-sm: 0 8px 20px rgba(0,0,0,0.24);
+      --shadow-md: 0 18px 40px rgba(0,0,0,0.32);
+      --shadow-lg: 0 28px 70px rgba(0,0,0,0.42);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth;scroll-padding-top:6rem}
+    body{min-height:100dvh;font-family:var(--font-body);font-size:var(--text-base);line-height:1.6;color:var(--color-text);background:
+      radial-gradient(circle at top left, rgba(1,105,111,0.14), transparent 25%),
+      radial-gradient(circle at 85% 18%, rgba(0,100,148,0.12), transparent 24%),
+      radial-gradient(circle at bottom right, rgba(209,153,0,0.10), transparent 22%),
+      var(--color-bg)}
+    img,svg{display:block;max-width:100%;height:auto}
+    a{text-decoration:none;color:inherit}
+    button,input,textarea{font:inherit;color:inherit}
+    button{cursor:pointer;border:none;background:none}
+    :focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:var(--radius-sm)}
+    .skip-link{position:absolute;left:-999px;top:0;background:var(--color-primary);color:#fff;padding:.8rem 1rem;z-index:1000}
+    .skip-link:focus{left:1rem;top:1rem}
+    .container{width:min(1120px, calc(100% - 2rem));margin-inline:auto}
+    .glass{background:var(--color-surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--color-border);box-shadow:var(--shadow-sm)}
+    header{position:sticky;top:0;z-index:100;background:color-mix(in srgb, var(--color-bg) 76%, transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--color-border)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-4) 0}
+    .brand{display:flex;align-items:center;gap:.9rem;font-weight:800}
+    .logo-mark{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,var(--color-primary),var(--color-blue));display:grid;place-items:center;color:#fff;box-shadow:var(--shadow-md)}
+    .nav-links{display:flex;align-items:center;gap:var(--space-5);flex-wrap:wrap}
+    .nav-links a{font-size:var(--text-sm);font-weight:600;color:var(--color-text-muted)}
+    .nav-links a:hover{color:var(--color-text)}
+    .theme-toggle{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--color-surface);border:1px solid var(--color-border)}
+    .progress-wrap{position:fixed;top:0;left:0;width:100%;height:4px;z-index:999}
+    .progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--color-primary),var(--color-blue),var(--color-gold));transform-origin:left center}
+    section{padding-block:clamp(var(--space-10), 7vw, var(--space-20))}
+    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--space-8);align-items:center;min-height:calc(100dvh - 84px)}
+    .eyebrow{display:inline-flex;align-items:center;gap:.55rem;padding:.55rem .9rem;border-radius:var(--radius-full);background:color-mix(in srgb,var(--color-primary) 10%, var(--color-surface-2));border:1px solid color-mix(in srgb,var(--color-primary) 20%, var(--color-border));font-size:var(--text-xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--color-primary)}
+    .hero h1{font-family:var(--font-display);font-weight:800;font-size:var(--text-hero);line-height:.95;letter-spacing:-.04em;max-width:9ch;margin:var(--space-5) 0 var(--space-4)}
+    .typing-line{font-size:var(--text-lg);color:var(--color-text-muted);min-height:2.1em;max-width:56ch}
+    .hero-copy{font-size:var(--text-base);color:var(--color-text-muted);max-width:62ch;margin-top:var(--space-4)}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:var(--space-4);margin-top:var(--space-6)}
+    .btn{min-height:48px;padding:.95rem 1.25rem;border-radius:var(--radius-full);display:inline-flex;align-items:center;justify-content:center;gap:.6rem;font-size:var(--text-sm);font-weight:700;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+    .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+    .btn-primary{background:var(--color-primary);color:#fff}
+    .btn-primary:hover{background:var(--color-primary-hover)}
+    .btn-secondary{background:var(--color-surface-2);border:1px solid var(--color-border)}
+    .hero-panel{padding:var(--space-8);border-radius:var(--radius-xl);position:relative;overflow:hidden}
+    .hero-panel::after{content:"";position:absolute;right:-50px;bottom:-50px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle, rgba(1,105,111,.20), transparent 70%)}
+    .profile-card{display:grid;gap:var(--space-4)}
+    .profile-photo{aspect-ratio:1/1;border-radius:calc(var(--radius-xl) - .35rem);background:linear-gradient(135deg, color-mix(in srgb,var(--color-primary) 18%, var(--color-surface-2)), color-mix(in srgb,var(--color-blue) 12%, var(--color-surface-2)));border:1px solid var(--color-border);display:grid;place-items:center;overflow:hidden;min-height:280px}
+    .profile-photo svg{width:55%;max-width:220px;color:var(--color-primary)}
+    .mini-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-4)}
+    .mini-stat{padding:var(--space-4);border-radius:var(--radius-lg);background:color-mix(in srgb,var(--color-surface-2) 85%, transparent);border:1px solid var(--color-border)}
+    .mini-stat strong{display:block;font-family:var(--font-display);font-size:var(--text-xl)}
+    .mini-stat span{font-size:var(--text-sm);color:var(--color-text-muted)}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:var(--space-4);margin-bottom:var(--space-8);flex-wrap:wrap}
+    .section-head h2{font-family:var(--font-display);font-size:var(--text-2xl);line-height:1.02;letter-spacing:-.03em}
+    .section-head p{max-width:56ch;color:var(--color-text-muted)}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--space-5)}
+    .card{padding:var(--space-6);border-radius:var(--radius-xl)}
+    .card h3{font-family:var(--font-display);font-size:var(--text-lg);margin-bottom:var(--space-3)}
+    .card p,.card li{color:var(--color-text-muted)}
+    .col-12{grid-column:span 12}.col-8{grid-column:span 8}.col-7{grid-column:span 7}.col-6{grid-column:span 6}.col-5{grid-column:span 5}.col-4{grid-column:span 4}
+    .tags{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:var(--space-4)}
+    .tag{padding:.6rem .95rem;border-radius:var(--radius-full);background:color-mix(in srgb,var(--color-primary) 10%, var(--color-surface-2));border:1px solid color-mix(in srgb,var(--color-primary) 14%, var(--color-border));font-size:var(--text-sm);font-weight:600}
+    .skill{display:grid;gap:.45rem;margin-bottom:var(--space-4)}
+    .skill-top{display:flex;justify-content:space-between;gap:1rem;font-size:var(--text-sm);font-weight:600}
+    .skill-bar{height:12px;border-radius:999px;background:color-mix(in srgb,var(--color-text) 8%, transparent);overflow:hidden;border:1px solid var(--color-border)}
+    .skill-fill{height:100%;width:0;background:linear-gradient(90deg,var(--color-primary),var(--color-blue));border-radius:999px;transition:width 1.2s cubic-bezier(.16,1,.3,1)}
+    .timeline{display:grid;gap:var(--space-5)}
+    .timeline-item{position:relative;padding-left:var(--space-5);border-left:2px solid color-mix(in srgb,var(--color-primary) 28%, var(--color-border))}
+    .timeline-item::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--color-primary);box-shadow:0 0 0 6px color-mix(in srgb,var(--color-primary) 12%, transparent)}
+    .timeline-item strong{display:block;color:var(--color-text);margin-bottom:.35rem}
+    .project-card{display:flex;flex-direction:column;height:100%}
+    .project-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:var(--space-4)}
+    .project-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--color-primary) 12%, var(--color-surface-2));border:1px solid color-mix(in srgb,var(--color-primary) 16%, var(--color-border));color:var(--color-primary)}
+    .project-links{display:flex;gap:.75rem;margin-top:auto;padding-top:var(--space-5);flex-wrap:wrap}
+    .project-links a{font-size:var(--text-sm);font-weight:700;color:var(--color-primary)}
+    .learn-list{display:grid;gap:var(--space-3)}
+    .learn-item{display:flex;align-items:center;gap:.85rem;padding:1rem;border-radius:var(--radius-lg);background:color-mix(in srgb,var(--color-surface-2) 88%, transparent);border:1px solid var(--color-border)}
+    .learn-dot{width:12px;height:12px;border-radius:50%;background:var(--color-gold);box-shadow:0 0 0 8px color-mix(in srgb,var(--color-gold) 14%, transparent)}
+    .testimonial{font-size:var(--text-lg);font-style:italic;color:var(--color-text)}
+    .contact-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:var(--space-5)}
+    .contact-list{display:grid;gap:var(--space-4)}
+    .contact-item{display:flex;align-items:center;gap:1rem;padding:1rem 1.1rem;border-radius:var(--radius-lg);background:color-mix(in srgb,var(--color-surface-2) 90%, transparent);border:1px solid var(--color-border)}
+    .contact-form{display:grid;gap:var(--space-4)}
+    label{font-weight:600;font-size:var(--text-sm)}
+    input,textarea{width:100%;padding:1rem 1rem;border-radius:1rem;border:1px solid var(--color-border);background:color-mix(in srgb,var(--color-surface-2) 92%, transparent);margin-top:.45rem}
+    textarea{min-height:140px;resize:vertical}
+    .form-note{font-size:var(--text-sm);color:var(--color-text-muted)}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:0 0 var(--space-10)}
+    .socials{display:flex;gap:1rem;align-items:center}
+    .social-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--color-surface);border:1px solid var(--color-border)}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease, transform .75s ease}
+    .reveal.visible{opacity:1;transform:none}
+    .cursor-glow{position:fixed;inset:auto auto 0 0;width:260px;height:260px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle, rgba(1,105,111,.10), transparent 65%);transform:translate(-50%,-50%)}
+    @media (max-width: 960px){.hero,.contact-grid{grid-template-columns:1fr}.col-8,.col-7,.col-6,.col-5,.col-4{grid-column:span 12}.hero{min-height:auto}.hero h1{max-width:12ch}}
+    @media (max-width: 680px){.nav{flex-direction:column;align-items:flex-start}.nav-links{width:100%;justify-content:space-between}.hero-actions .btn{width:100%}.mini-grid{grid-template-columns:1fr}.card,.hero-panel{padding:var(--space-5)}}
+    @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.skill-fill{transition:none}.btn:hover{transform:none}}
+  </style>
+</head>
+<body>
+  <div class="progress-wrap" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+
+  <header>
+    <div class="container nav">
+      <a href="#home" class="brand" aria-label="Yashica portfolio home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="24" height="24">
+            <path d="M6 5L12 12L18 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 12V19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Yashica</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Highlights</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-toggle" data-theme-toggle type="button" aria-label="Toggle theme">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="container hero" id="home">
+      <div class="reveal visible">
+        <span class="eyebrow">Student Portfolio • Resume</span>
+        <h1>Yashica builds, learns, and explores through code.</h1>
+        <p class="typing-line"><span id="typingText"></span><span aria-hidden="true">|</span></p>
+        <p class="hero-copy">
+          I am a 1st year CSE-AI student at IGDTUW with interests in coding, web application development, and building games. I enjoy trying new things, participating in hackathons, and connecting with people who love creating and learning together.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:meyashica007@gmail.com">Email Me</a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/yashica-undefined-70137037a/?skipRedirect=true" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn btn-secondary" href="https://github.com/yashica-creator" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn btn-secondary" href="#" id="downloadResume">Download CV</a>
+        </div>
+      </div>
+
+      <aside class="glass hero-panel reveal" aria-label="Profile overview">
+        <div class="profile-card">
+          <div class="profile-photo" aria-label="Profile placeholder illustration">
+            <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="120" cy="90" r="46" fill="currentColor" opacity="0.18"/>
+              <path d="M58 196c10-34 38-54 62-54s52 20 62 54" fill="currentColor" opacity="0.18"/>
+              <circle cx="120" cy="90" r="34" stroke="currentColor" stroke-width="10"/>
+              <path d="M74 196c7-26 27-42 46-42s39 16 46 42" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="mini-grid">
+            <div class="mini-stat">
+              <strong>IGDTUW</strong>
+              <span>1st Year CSE-AI Student</span>
+            </div>
+            <div class="mini-stat">
+              <strong>5+</strong>
+              <span>Languages known</span>
+            </div>
+            <div class="mini-stat">
+              <strong>IIT Delhi</strong>
+              <span>Hackathon participation</span>
+            </div>
+            <div class="mini-stat">
+              <strong>IIIT Delhi</strong>
+              <span>Hackathon exposure</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="container" id="about">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">About</span>
+          <h2>More than a student — an active learner.</h2>
+        </div>
+        <p>I like learning by building. Whether it is a small interface, a game idea, or a coding challenge, I enjoy turning curiosity into practical work and improving through every attempt.</p>
+      </div>
+      <div class="grid">
+        <article class="glass card col-7 reveal">
+          <h3>My approach</h3>
+          <p>I enjoy trying new things, exploring my interests, and growing through hands-on projects. I want to keep sharpening my technical skills while collaborating with people who are equally curious about technology and innovation.</p>
+          <div class="tags">
+            <span class="tag">Coding</span>
+            <span class="tag">Web Apps</span>
+            <span class="tag">Game Building</span>
+            <span class="tag">Teamwork</span>
+          </div>
+        </article>
+        <article class="glass card col-5 reveal">
+          <h3>Currently learning</h3>
+          <div class="learn-list">
+            <div class="learn-item"><span class="learn-dot"></span><span>Data Structures & Algorithms fundamentals</span></div>
+            <div class="learn-item"><span class="learn-dot"></span><span>Frontend development with HTML, CSS, JavaScript</span></div>
+            <div class="learn-item"><span class="learn-dot"></span><span>How to turn ideas into polished student projects</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container" id="skills">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Skills</span>
+          <h2>What I work with right now.</h2>
+        </div>
+        <p>These levels reflect my current stage as a first-year student who is actively practicing and improving.</p>
+      </div>
+      <div class="grid">
+        <article class="glass card col-6 reveal">
+          <h3>Programming skills</h3>
+          <div class="skill"><div class="skill-top"><span>Python</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" data-width="85%"></div></div></div>
+          <div class="skill"><div class="skill-top"><span>C++</span><span>80%</span></div><div class="skill-bar"><div class="skill-fill" data-width="80%"></div></div></div>
+          <div class="skill"><div class="skill-top"><span>Java</span><span>68%</span></div><div class="skill-bar"><div class="skill-fill" data-width="68%"></div></div></div>
+          <div class="skill"><div class="skill-top"><span>HTML</span><span>88%</span></div><div class="skill-bar"><div class="skill-fill" data-width="88%"></div></div></div>
+          <div class="skill"><div class="skill-top"><span>CSS</span><span>82%</span></div><div class="skill-bar"><div class="skill-fill" data-width="82%"></div></div></div>
+        </article>
+        <article class="glass card col-6 reveal">
+          <h3>Interests & hobbies</h3>
+          <div class="tags">
+            <span class="tag">Coding</span>
+            <span class="tag">Web Application Development</span>
+            <span class="tag">Building Games</span>
+            <span class="tag">Trying New Things</span>
+            <span class="tag">Exploring My Interests</span>
+            <span class="tag">Learning by Doing</span>
+          </div>
+          <div style="height:1.2rem"></div>
+          <h3>Soft strengths</h3>
+          <div class="tags">
+            <span class="tag">Curiosity</span>
+            <span class="tag">Adaptability</span>
+            <span class="tag">Creative Thinking</span>
+            <span class="tag">Consistency</span>
+            <span class="tag">Collaboration</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container" id="projects">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Projects</span>
+          <h2>Starter projects that show what I can build.</h2>
+        </div>
+        <p>These are portfolio-friendly project ideas included so your college submission looks complete and professional. You can later replace their descriptions with your real work.</p>
+      </div>
+      <div class="grid">
+        <article class="glass card col-4 reveal project-card">
+          <div class="project-top">
+            <div>
+              <h3>Personal Portfolio Website</h3>
+              <p>A responsive website to present my profile, skills, contact links, and achievements in a clean modern format.</p>
+            </div>
+            <div class="project-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4z"/><path d="M4 9h16"/></svg>
+            </div>
+          </div>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          <div class="project-links"><a href="#home">Live Preview</a><a href="https://github.com/yashica-creator" target="_blank" rel="noopener noreferrer">Code</a></div>
+        </article>
+
+        <article class="glass card col-4 reveal project-card">
+          <div class="project-top">
+            <div>
+              <h3>Mini Game Concept</h3>
+              <p>A beginner-friendly interactive game idea focused on logic, score tracking, and smooth user interaction.</p>
+            </div>
+            <div class="project-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 12h4m-2-2v4m5-1h.01M16 10h.01"/><path d="M8.5 8h7l2.8 2.8a3 3 0 0 1-2.12 5.12H7.82A3 3 0 0 1 5.7 10.8z"/></svg>
+            </div>
+          </div>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Game Logic</span><span class="tag">UI Design</span></div>
+          <div class="project-links"><a href="https://github.com/yashica-creator" target="_blank" rel="noopener noreferrer">Code</a></div>
+        </article>
+
+        <article class="glass card col-4 reveal project-card">
+          <div class="project-top">
+            <div>
+              <h3>Student Utility Web App</h3>
+              <p>A simple web tool concept for students, such as task tracking, note organization, or productivity support.</p>
+            </div>
+            <div class="project-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+            </div>
+          </div>
+          <div class="tags"><span class="tag">Frontend</span><span class="tag">Problem Solving</span><span class="tag">Student Tools</span></div>
+          <div class="project-links"><a href="https://github.com/yashica-creator" target="_blank" rel="noopener noreferrer">Code</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container" id="experience">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Highlights</span>
+          <h2>Hackathons and growth moments.</h2>
+        </div>
+        <p>Participation matters more when it shows initiative, teamwork, and exposure to real problem-solving environments.</p>
+      </div>
+      <div class="grid">
+        <article class="glass card col-7 reveal">
+          <h3>Hackathon participation</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <strong>IIT Delhi Hackathon Participation</strong>
+              <p>Gained exposure to fast-paced ideation, teamwork, and technical problem solving in a competitive environment.</p>
+            </div>
+            <div class="timeline-item">
+              <strong>IIIT Delhi Hackathon Participation</strong>
+              <p>Experienced collaborative learning, brainstorming, and building under time constraints with other students.</p>
+            </div>
+            <div class="timeline-item">
+              <strong>Ongoing exploration</strong>
+              <p>Interested in participating in more hackathons, coding competitions, and events that help me improve through practice.</p>
+            </div>
+          </div>
+        </article>
+        <article class="glass card col-5 reveal">
+          <h3>Recommendation / testimonial</h3>
+          <p class="testimonial">“A curious learner who enjoys exploring new ideas, adapting quickly, and putting genuine effort into building skills.”</p>
+          <div style="height:1rem"></div>
+          <p>You can replace this with a real mentor, teammate, or faculty quote later if needed.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container" id="contact">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Connect</span>
+          <h2>Let’s connect and build something meaningful.</h2>
+        </div>
+        <p>I would love to connect with people who share similar interests in coding, web development, games, and learning through projects.</p>
+      </div>
+      <div class="contact-grid">
+        <article class="glass card reveal">
+          <h3>Reach me directly</h3>
+          <div class="contact-list">
+            <a class="contact-item" href="mailto:meyashica007@gmail.com">
+              <span>📧</span>
+              <div><strong>Email</strong><div class="form-note">meyashica007@gmail.com</div></div>
+            </a>
+            <a class="contact-item" href="https://www.linkedin.com/in/yashica-undefined-70137037a/?skipRedirect=true" target="_blank" rel="noopener noreferrer">
+              <span>💼</span>
+              <div><strong>LinkedIn</strong><div class="form-note">linkedin.com/in/yashica-undefined-70137037a</div></div>
+            </a>
+            <a class="contact-item" href="https://github.com/yashica-creator" target="_blank" rel="noopener noreferrer">
+              <span>🐙</span>
+              <div><strong>GitHub</strong><div class="form-note">github.com/yashica-creator</div></div>
+            </a>
+          </div>
+        </article>
+
+        <article class="glass card reveal">
+          <h3>Quick message form</h3>
+          <form class="contact-form" id="contactForm">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" type="text" placeholder="Your name" required>
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="your@email.com" required>
+            </div>
+            <div>
+              <label for="message">Message</label>
+              <textarea id="message" placeholder="Write your message here..." required></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Send Message</button>
+            <p class="form-note" id="formStatus">This demo form shows interaction on the page for your project presentation.</p>
+          </form>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="footer-inner">
+      <p>Designed & built by Yashica • 1st Year CSE-AI • IGDTUW</p>
+      <div class="socials">
+        <a class="social-btn" href="mailto:meyashica007@gmail.com" aria-label="Email Yashica">📧</a>
+        <a class="social-btn" href="https://www.linkedin.com/in/yashica-undefined-70137037a/?skipRedirect=true" target="_blank" rel="noopener noreferrer" aria-label="Yashica LinkedIn">💼</a>
+        <a class="social-btn" href="https://github.com/yashica-creator" target="_blank" rel="noopener noreferrer" aria-label="Yashica GitHub">🐙</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const root=document.documentElement;
+      const toggle=document.querySelector('[data-theme-toggle]');
+      let theme=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+      root.setAttribute('data-theme',theme);
+      const updateToggle=()=>toggle.textContent=theme==='dark'?'☀️':'🌙';
+      updateToggle();
+      toggle.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';root.setAttribute('data-theme',theme);updateToggle();});
+
+      const progress=document.getElementById('progressBar');
+      const onScroll=()=>{
+        const scrollTop=window.scrollY;
+        const docHeight=document.documentElement.scrollHeight-window.innerHeight;
+        const percent=docHeight>0?(scrollTop/docHeight)*100:0;
+        progress.style.width=percent+'%';
+      };
+      onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+
+      const observer=new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            entry.target.classList.add('visible');
+            if(entry.target.querySelectorAll('.skill-fill').length){
+              entry.target.querySelectorAll('.skill-fill').forEach(bar=>bar.style.width=bar.dataset.width);
+            }
+            observer.unobserve(entry.target);
+          }
+        });
+      },{threshold:0.15});
+      document.querySelectorAll('.reveal:not(.visible)').forEach(el=>observer.observe(el));
+
+      const textEl=document.getElementById('typingText');
+      const lines=['Coding ideas into real interfaces.','Exploring web apps and game building.','Always ready to learn something new.'];
+      let line=0,char=0,deleting=false;
+      function type(){
+        const current=lines[line];
+        textEl.textContent=deleting?current.slice(0, --char):current.slice(0, ++char);
+        let speed=deleting?35:55;
+        if(!deleting && char===current.length){speed=1200; deleting=true;}
+        else if(deleting && char===0){deleting=false; line=(line+1)%lines.length; speed=260;}
+        setTimeout(type,speed);
+      }
+      type();
+
+      const form=document.getElementById('contactForm');
+      const status=document.getElementById('formStatus');
+      form.addEventListener('submit',function(e){
+        e.preventDefault();
+        const name=document.getElementById('name').value.trim();
+        status.textContent=name?`Thanks, ${name}! This demo form is working on the page.`:'Thanks! This demo form is working on the page.';
+        form.reset();
+      });
+
+      document.getElementById('downloadResume').addEventListener('click',function(e){
+        e.preventDefault();
+        const content=`YASHICA\n\n1st Year CSE-AI Student at IGDTUW\n\nInterests: Coding, Web Application Development, Building Games\nLanguages: Python, C++, Java, HTML, CSS\nHackathons: IIT Delhi, IIIT Delhi\nHobbies: Trying new things, exploring my interests\n\nLinkedIn: https://www.linkedin.com/in/yashica-undefined-70137037a/?skipRedirect=true\nGitHub: https://github.com/yashica-creator\nEmail: meyashica007@gmail.com`;
+        const blob=new Blob([content],{type:'text/plain'});
+        const a=document.createElement('a');
+        a.href=URL.createObjectURL(blob);
+        a.download='Yashica-Resume.txt';
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+
+      const glow=document.getElementById('cursorGlow');
+      window.addEventListener('pointermove',e=>{
+        if(window.matchMedia('(pointer:fine)').matches){
+          glow.style.transform=`translate(${e.clientX-130}px, ${e.clientY-130}px)`;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
